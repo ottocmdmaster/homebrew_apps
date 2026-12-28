@@ -1,0 +1,23 @@
+name: verze
+# Převezme číslo nejnovějšího sestavení Vertex 3D do casku, aby fungovalo `brew upgrade`.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vertex3d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          V=$(curl -fsSL https://raw.githubusercontent.com/ottocmdmaster/vertex3D/install-files/VERSION)
+          [[ "$V" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "neplatná verze"; exit 1; }
+          sed -i -E "s/^  version \".*\"/  version \"$V\"/" Casks/vertex3d.rb
+          git diff --quiet && { echo "beze změny ($V)"; exit 0; }
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -qam "vertex3d $V"
+          git push
