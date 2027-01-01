@@ -1,0 +1,19 @@
+name: balicky
+# Vyzkouší, že jdou nainstalovat grfcodec a nml.
+on:
+  push:
+    paths: ["Formula/**", ".github/workflows/balicky.yml"]
+  workflow_dispatch:
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          D="$(brew --repository)/Library/Taps/ottocmdmaster/homebrew-apps"
+          mkdir -p "$(dirname "$D")" && cp -R . "$D"
+          brew trust ottocmdmaster/apps || true
+          brew install ottocmdmaster/apps/grfcodec ottocmdmaster/apps/nml
+          brew test ottocmdmaster/apps/grfcodec ottocmdmaster/apps/nml
