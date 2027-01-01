@@ -1,7 +1,7 @@
 # GRaFic – zdroje: https://github.com/ottocmdmaster/GRaFic
 # Verzi a otisk doplňuje workflow `verze` podle posledního vydání.
 cask "grafic" do
-  version "1.0.0"
+  version "1.0.1"
   sha256 :no_check
 
   url "https://github.com/ottocmdmaster/GRaFic/releases/download/v#{version}/GRaFic-macOS.zip"
